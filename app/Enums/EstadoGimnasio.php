@@ -4,7 +4,7 @@ namespace App\Enums;
 
 enum EstadoGimnasio: string
 {
-    case Pendiente = 'pendiente';
+    case Pendiente = 'pendiente_pago';
     case Aprobado = 'aprobado';
     case Rechazado = 'rechazado';
     case Suspendido = 'suspendido';

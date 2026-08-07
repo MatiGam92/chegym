@@ -33,8 +33,10 @@ class GimnasioFactory extends Factory
         ];
     }
 
-    public function pendientePago(): static
+    public function pendiente(): static
     {
-        return $this->state(fn () => ['estado' => EstadoGimnasio::PendientePago->value]);
+        return $this->state(fn () => [
+            'estado' => EstadoGimnasio::Pendiente->value,
+        ]);
     }
 }

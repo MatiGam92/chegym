@@ -34,4 +34,20 @@ class SuscripcionSocio extends Model
     {
         return $this->hasMany(Pago::class);
     }
+
+    public function porcentajeRestante(): int
+    {
+        if (! $this->fecha_inicio || ! $this->fecha_vencimiento) {
+            return 0;
+        }
+
+        $totalDias = $this->fecha_inicio->diffInDays($this->fecha_vencimiento);
+        $diasRestantes = now()->diffInDays($this->fecha_vencimiento, false);
+
+        if ($totalDias <= 0) {
+            return 0;
+        }
+
+        return (int) max(0, min(100, round(($diasRestantes / $totalDias) * 100)));
+    }
 }

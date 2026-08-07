@@ -40,7 +40,7 @@ class DemoSeeder extends Seeder
 
             $membresias = Membresia::factory(3)->create(['gimnasio_id' => $gimnasio->id]);
 
-            User::factory(10)->cliente($gimnasio)->create()->each(function (User $user) use ($membresias) {
+            User::factory(10)->socio($gimnasio)->create()->each(function (User $user) use ($membresias) {
                 $socio = Socio::factory()->create(['user_id' => $user->id]);
 
                 $suscripcion = SuscripcionSocio::factory()->create([

@@ -47,12 +47,22 @@ class User extends Authenticatable
         return $this->role->slug === $slug->value;
     }
 
-    public function esAdmin(): bool
+    public function esSuperAdmin(): bool
     {
-        return $this->hasRole(RoleSlug::Admin);
+        return $this->hasRole(RoleSlug::SuperAdmin);
     }
 
-    public function socio(): \Illuminate\Database\Eloquent\Relations\HasOne
+    public function esAdminGimnasio(): bool
+    {
+        return $this->hasRole(RoleSlug::Admin_Gimnasio);
+    }
+
+    public function esSocio(): bool
+    {
+        return $this->hasRole(RoleSlug::Socio);
+    }
+
+    public function socio(): HasOne
     {
         return $this->hasOne(Socio::class);
     }

@@ -46,26 +46,38 @@ class UserFactory extends Factory
         ]);
     }
 
-    public function admin(): static
+    public function superAdmin(): static
     {
         return $this->state(fn () => [
-            'role_id' => Role::where('slug', RoleSlug::Admin->value)->first()?->id,
+            'role_id' => Role::where(
+                'slug',
+                RoleSlug::SuperAdmin->value
+            )->firstOrFail()->id,
+
             'gimnasio_id' => null,
         ]);
     }
 
-    public function recepcionista(Gimnasio $gimnasio): static
+    public function adminGimnasio(Gimnasio $gimnasio): static
     {
         return $this->state(fn () => [
-            'role_id' => Role::where('slug', RoleSlug::Recepcionista->value)->first()?->id,
+            'role_id' => Role::where(
+                'slug',
+                RoleSlug::AdminGimnasio->value
+            )->firstOrFail()->id,
+
             'gimnasio_id' => $gimnasio->id,
-        ]);
+    ]);
     }
 
-    public function cliente(Gimnasio $gimnasio): static
+    public function socio(Gimnasio $gimnasio): static
     {
         return $this->state(fn () => [
-            'role_id' => Role::where('slug', RoleSlug::Cliente->value)->first()?->id,
+            'role_id' => Role::where(
+                'slug',
+                RoleSlug::Socio->value
+            )->firstOrFail()->id,
+
             'gimnasio_id' => $gimnasio->id,
         ]);
     }
