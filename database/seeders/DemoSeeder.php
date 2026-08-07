@@ -20,17 +20,17 @@ class DemoSeeder extends Seeder
      */
     public function run(): void
     {
-        User::factory()->admin()->create([
-            'name' => 'Admin CheGym',
-            'email' => 'admin@chegym.test',
+        User::factory()->superAdmin()->create([
+            'name' => 'Super Admin CheGym',
+            'email' => 'superadmin@chegym.test',
         ]);
 
         $planMensual = PlanChegym::factory()->create(['nombre' => 'Plan Mensual', 'duracion_dias' => 30]);
 
         Gimnasio::factory(3)->create()->each(function (Gimnasio $gimnasio) use ($planMensual) {
-            User::factory()->recepcionista($gimnasio)->create([
-                'name' => 'Recepción ' . $gimnasio->nombre,
-                'email' => 'recepcion+' . $gimnasio->id . '@chegym.test',
+            User::factory()->adminGimnasio($gimnasio)->create([
+                'name' => 'Gimnasio Ejemplo' . $gimnasio->nombre,
+                'email' => 'gimnasioejemplo' . $gimnasio->id . '@chegym.test',
             ]);
 
             SuscripcionGimnasio::factory()->create([
